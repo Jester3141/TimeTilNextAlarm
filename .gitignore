@@ -1,0 +1,32 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+# Signed builds exported by Android Studio
+app/release/
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.apks
+
+# Machine-specific and IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs, crash and memory dumps
+*.log
+*.hprof
+
+# Signing material and credentials: never commit these
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.pepk

@@ -1,0 +1,13 @@
+# Large media files are stored in Git LFS
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+
+# The Gradle wrapper scripts only run with the right line endings
+gradlew text eol=lf
+*.bat text eol=crlf
+
+# Not text. The wrapper jar stays out of LFS so that builds work without it.
+*.jar binary
+*.png binary
+*.webp binary

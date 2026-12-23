@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Time Til Next Alarm</string>
+
+    <!-- Widget -->
+    <string name="widget_description">Hours and minutes until your next alarm</string>
+    <string name="next_alarm_in">Next Alarm In:</string>
+    <string name="next_alarm">Next Alarm:</string>
+    <string name="no_alarm_line_1">No Alarm</string>
+    <string name="no_alarm_line_2">Set</string>
+    <string name="preview_time">12 Hours\n32 Minutes</string>
+    <plurals name="hours">
+        <item quantity="one">%d Hour</item>
+        <item quantity="other">%d Hours</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minutes</item>
+    </plurals>
+    <string name="widget_time_action">%1$s %2$s. Open alarms.</string>
+    <string name="widget_label_action">%1$s Change widget style.</string>
+
+    <!-- Main screen -->
+    <string name="intro">See how long you have until your next alarm, right on your home screen or lock screen.</string>
+    <string name="tap_label">Tap the small label at the top of the widget to change its style.</string>
+    <string name="tap_time">Tap the time to open your alarm app.</string>
+    <string name="add_widget">Add widget to home screen</string>
+    <string name="add_widget_manually">To add a widget, touch and hold an empty spot on your home screen, then choose Widgets.</string>
+    <string name="lock_screen_note">If your phone supports lock screen widgets, you can add it there from your phone\'s lock screen settings.</string>
+    <string name="access_title">Keep the time accurate</string>
+    <string name="access_body">Allow \"Alarms &amp; reminders\" so the widget can update every minute. Without it, the time shown can be out of date.</string>
+    <string name="access_button">Open settings</string>
+    <string name="your_widgets">Your widgets</string>
+    <string name="no_widgets">You haven\'t added a widget yet.</string>
+    <string name="widget_number">Widget %d</string>
+    <string name="new_widgets">New widgets</string>
+    <string name="new_widgets_hint">Starting style for widgets you add</string>
+    <string name="tap_to_change">Tap to change its style</string>
+
+    <!-- Style editor -->
+    <string name="edit_widget">Widget style</string>
+    <string name="edit_default">Style for new widgets</string>
+    <string name="done">Done</string>
+    <string name="cancel">Cancel</string>
+    <string name="section_presets">Background</string>
+    <string name="section_custom">Custom background</string>
+    <string name="section_text">Text</string>
+    <string name="section_border">Border</string>
+    <string name="top_color">Top color</string>
+    <string name="bottom_color">Bottom color</string>
+    <string name="opacity">Opacity: %d%%</string>
+    <string name="text_color">Text color</string>
+    <string name="text_size">Text size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="show_border">Show border</string>
+    <string name="border_color">Border color</string>
+    <string name="hex_color">Hex color</string>
+    <string name="hue">Hue</string>
+    <string name="preset_blue">Blue</string>
+    <string name="preset_purple">Purple</string>
+    <string name="preset_green">Green</string>
+    <string name="preset_red">Red</string>
+    <string name="preset_orange">Orange</string>
+    <string name="preset_teal">Teal</string>
+    <string name="preset_gray">Gray</string>
+    <string name="preset_black">Black</string>
+</resources>

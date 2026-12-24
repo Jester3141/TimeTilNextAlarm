@@ -20,8 +20,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Must be higher than the last version uploaded to Play.
-        versionCode = 100
-        versionName = "3.0"
+        versionCode = 101
+        versionName = "3.1"
     }
 
     signingConfigs {

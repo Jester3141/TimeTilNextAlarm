@@ -28,6 +28,9 @@ Good to know:
 - Without that access the widget still works, but the time shown can be out of date.
 - Android reports the next alarm from any app, so an alarm set by something other than your clock app
   can also appear.
+- Some phones report calendar reminders as alarms. The widget labels these **Calendar Reminder In**.
+  Android hides any alarm after the reminder, but if you use AMdroid, the widget asks it for its next
+  alarm and shows that instead.
 
 ## Building
 
@@ -52,6 +55,8 @@ The code is in `app/src/main/java/com/Jester3141/timetilnextalarm/`.
 | File | Purpose |
 |---|---|
 | `Countdown.kt` | Works out the hours and minutes left. Has unit tests. |
+| `NextAlarm.kt` | Tells alarms from calendar reminders and picks which to show. Has unit tests. |
+| `AmdroidAlarms.kt` | Asks AMdroid for its next alarm |
 | `WidgetUpdater.kt` | Redraws every widget and schedules the next redraw |
 | `WidgetRenderer.kt` | Draws the widget, both on the home screen and in the app's previews |
 | `WidgetStyle.kt` | Style options, presets and storage |
@@ -64,6 +69,9 @@ Design notes:
 - **Alarm source:** the original read `Settings.System.NEXT_ALARM_FORMATTED`. That is deprecated text
   such as "Tue 8:00 AM", so this version uses `AlarmManager.getNextAlarmClock()`, which gives the
   exact time.
+- **AMdroid:** the lookup uses AMdroid's plugin for automation apps such as Tasker. Its values are
+  undocumented and were read from AMdroid 5.6.0, so an update could break it. The widget would then
+  show the calendar reminder.
 - **Minute updates:** these use `AlarmManager` alarms that don't wake the phone. They are only
   scheduled while a widget exists and an alarm is set.
 - **Counting:** the widget counts clock minutes. At any point during 7:58, an 8:00 alarm is 2 minutes

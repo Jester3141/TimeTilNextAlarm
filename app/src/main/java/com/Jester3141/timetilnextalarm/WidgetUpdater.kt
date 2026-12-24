@@ -28,23 +28,46 @@ class WidgetUpdater(private val context: Context) {
         widgetManager?.getAppWidgetIds(ComponentName(context, AlarmWidgetProvider::class.java))
             ?.sortedArray() ?: IntArray(0)
 
-    fun updateAll() {
-        val manager = widgetManager ?: return
-        val ids = widgetIds()
-        val now = System.currentTimeMillis()
+    /**
+     * Calls [onDone] once the widgets are drawn. That can be a few seconds later, when a calendar
+     * reminder is next and AMdroid has to be asked for the alarm after it.
+     */
+    fun updateAll(onDone: () -> Unit = {}) {
         val alarm = alarmManager.nextAlarmClock
-        val countdown = alarm?.let { Countdown.between(now, it.triggerTime) }
-
-        for (id in ids) {
-            styles.ensure(id)
-            val actions = WidgetActions(styleIntent(id), alarmAppIntent(alarm))
-            manager.updateAppWidget(
-                id,
-                render(styles[id], countdown, manager.getAppWidgetOptions(id), actions),
-            )
+        // Before drawing, so the updates continue even if this one is cut short.
+        if (alarm != null && widgetIds().isNotEmpty()) {
+            scheduleTick(nextMinute(System.currentTimeMillis()))
+        } else {
+            cancelTick()
         }
 
-        if (ids.isNotEmpty() && alarm != null) scheduleTick(nextMinute(now)) else cancelTick()
+        if (alarm?.toNextAlarm()?.isReminder == true && widgetIds().isNotEmpty()) {
+            AmdroidAlarms.queryNext(context) { hiddenAlarmAt ->
+                draw(hiddenAlarmAt)
+                onDone()
+            }
+        } else {
+            draw(hiddenAlarmAt = null)
+            onDone()
+        }
+    }
+
+    /** Reads everything again, because it can change while waiting for AMdroid. */
+    private fun draw(hiddenAlarmAt: Long?) {
+        val manager = widgetManager ?: return
+        val alarm = alarmManager.nextAlarmClock
+        val next = preferAlarm(alarm?.toNextAlarm(), hiddenAlarmAt)
+        val countdown = next?.let { Countdown.between(System.currentTimeMillis(), it.at) }
+
+        for (id in widgetIds()) {
+            styles.ensure(id)
+            val actions = WidgetActions(styleIntent(id), alarmAppIntent(alarm))
+            val options = manager.getAppWidgetOptions(id)
+            manager.updateAppWidget(
+                id,
+                render(styles[id], countdown, next?.isReminder == true, options, actions),
+            )
+        }
     }
 
     /** Neither kind of alarm wakes the phone. An overdue one arrives when the phone next wakes. */
@@ -102,10 +125,11 @@ class WidgetUpdater(private val context: Context) {
     private fun render(
         style: WidgetStyle,
         countdown: Countdown?,
+        isReminder: Boolean,
         options: Bundle,
         actions: WidgetActions,
     ): RemoteViews {
-        fun at(size: SizeF) = renderer.render(style, countdown, size, actions)
+        fun at(size: SizeF) = renderer.render(style, countdown, size, actions, isReminder)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val sizes = BundleCompat.getParcelableArrayList(

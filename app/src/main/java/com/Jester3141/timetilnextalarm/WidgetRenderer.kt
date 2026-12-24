@@ -30,15 +30,25 @@ class WidgetRenderer(private val context: Context) {
 
     private val density = context.resources.displayMetrics.density
 
-    /** A null [countdown] means no alarm is set. [size] is in dp. */
+    /**
+     * A null [countdown] means no alarm is set. [isReminder] means it is for a calendar reminder.
+     * [size] is in dp.
+     */
     fun render(
         style: WidgetStyle,
         countdown: Countdown?,
         size: SizeF,
         actions: WidgetActions? = null,
+        isReminder: Boolean = false,
     ): RemoteViews {
         val res = context.resources
-        val label = res.getString(if (countdown == null) R.string.next_alarm else R.string.next_alarm_in)
+        val label = res.getString(
+            when {
+                countdown == null -> R.string.next_alarm
+                isReminder -> R.string.calendar_reminder_in
+                else -> R.string.next_alarm_in
+            },
+        )
         val line1 = countdown?.let { res.getQuantityString(R.plurals.hours, it.hours, it.hours) }
             ?: res.getString(R.string.no_alarm_line_1)
         val line2 = countdown?.let { res.getQuantityString(R.plurals.minutes, it.minutes, it.minutes) }
@@ -47,7 +57,10 @@ class WidgetRenderer(private val context: Context) {
         val width = size.width * density
         val height = size.height * density
         val padding = PADDING_DP * density
-        val labelSize = (height * 0.12f).coerceIn(9f * density, 18f * density)
+        val labelSize = min(
+            (height * 0.12f).coerceIn(9f * density, 18f * density),
+            fitWidth(listOf(label), width - 2 * padding),
+        )
         val timeSize = fitText(
             // Including the longest usual text keeps the size steady as the numbers change.
             lines = listOf(line1, line2, res.getQuantityString(R.plurals.minutes, 88, 88)),
@@ -86,10 +99,14 @@ class WidgetRenderer(private val context: Context) {
 
     /** The largest text size, in pixels, at which two lines fit. */
     private fun fitText(lines: List<String>, width: Float, height: Float): Float {
+        val lineHeight = Paint().apply { textSize = 100f }.fontMetrics.let { it.descent - it.ascent }
+        return min(fitWidth(lines, width), 100f * height / (2 * lineHeight)).coerceAtLeast(1f)
+    }
+
+    /** The largest text size, in pixels, at which each line fits the width. */
+    private fun fitWidth(lines: List<String>, width: Float): Float {
         val paint = Paint().apply { textSize = 100f }
-        val widest = lines.maxOf { paint.measureText(it) }
-        val lineHeight = paint.fontMetrics.let { it.descent - it.ascent }
-        return (100f * min(width / widest, height / (2 * lineHeight))).coerceAtLeast(1f)
+        return (100f * width / lines.maxOf { paint.measureText(it) }).coerceAtLeast(1f)
     }
 
     private fun background(style: WidgetStyle, width: Float, height: Float): Bitmap {

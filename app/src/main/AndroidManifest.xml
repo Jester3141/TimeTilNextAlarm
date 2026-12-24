@@ -11,6 +11,10 @@
         <intent>
             <action android:name="android.intent.action.SHOW_ALARMS" />
         </intent>
+        <!-- Without this, Android can hide that the calendar set the next alarm. -->
+        <package android:name="com.android.providers.calendar" />
+        <!-- Asked for its next alarm when a calendar reminder hides it. -->
+        <package android:name="com.amdroidalarmclock.amdroid" />
     </queries>
 
     <application

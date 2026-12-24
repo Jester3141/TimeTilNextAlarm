@@ -9,14 +9,14 @@ import android.os.Bundle
 class AlarmWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
-        WidgetUpdater(context).updateAll()
+        update(context)
 
     override fun onAppWidgetOptionsChanged(
         context: Context,
         manager: AppWidgetManager,
         id: Int,
         newOptions: Bundle,
-    ) = WidgetUpdater(context).updateAll()
+    ) = update(context)
 
     override fun onDeleted(context: Context, ids: IntArray) = StyleStore(context).delete(ids)
 
@@ -25,4 +25,9 @@ class AlarmWidgetProvider : AppWidgetProvider() {
         StyleStore(context).remap(oldIds, newIds)
 
     override fun onDisabled(context: Context) = WidgetUpdater(context).cancelTick()
+
+    private fun update(context: Context) {
+        val pending = goAsync()
+        WidgetUpdater(context).updateAll { pending?.finish() }
+    }
 }

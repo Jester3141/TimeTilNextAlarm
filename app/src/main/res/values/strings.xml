@@ -5,6 +5,7 @@
     <!-- Widget -->
     <string name="widget_description">Hours and minutes until your next alarm</string>
     <string name="next_alarm_in">Next Alarm In:</string>
+    <string name="calendar_reminder_in">Calendar Reminder In:</string>
     <string name="next_alarm">Next Alarm:</string>
     <string name="no_alarm_line_1">No Alarm</string>
     <string name="no_alarm_line_2">Set</string>

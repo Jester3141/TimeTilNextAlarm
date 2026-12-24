@@ -9,7 +9,10 @@ class UpdateReceiver : BroadcastReceiver() {
 
     // Every action it receives, listed in the manifest, needs the same response.
     @Suppress("UnsafeProtectedBroadcastReceiver")
-    override fun onReceive(context: Context, intent: Intent) = WidgetUpdater(context).updateAll()
+    override fun onReceive(context: Context, intent: Intent) {
+        val pending = goAsync()
+        WidgetUpdater(context).updateAll { pending?.finish() }
+    }
 
     companion object {
         const val ACTION_TICK = "com.Jester3141.timetilnextalarm.TICK"
